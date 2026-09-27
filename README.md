@@ -4,9 +4,9 @@
 
 Итоговые URL:
 
-- https://pelilka-apps.github.io/legal/
 - https://pelilka-apps.github.io/legal/privacy-policy.html
 - https://pelilka-apps.github.io/legal/terms-of-use.html
+- https://pelilka-apps.github.io/legal/support.html
 
 ## Что куда класть
 
@@ -14,9 +14,9 @@
 
 ```
 legal/
-  index.html
   privacy-policy.html
   terms-of-use.html
+  support.html
   README.md   (можно не публиковать, не мешает)
 ```
 
@@ -25,7 +25,7 @@ legal/
 ```bash
 cd /Users/evgeniiripachev/myprojects/Production/voiceberry-legal
 git init   # если ещё не init
-git add index.html privacy-policy.html terms-of-use.html README.md
+git add privacy-policy.html terms-of-use.html support.html README.md
 git commit -m "Add VoiceBerry privacy and terms"
 git branch -M main
 git remote add origin git@github.com:pelilka-apps/legal.git
