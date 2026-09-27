@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Legal</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+      color: #241c16;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #161210;
+    }
+    .stage { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+    .stage span { position: absolute; border-radius: 50%; filter: blur(40px); }
+    .stage span:first-child {
+      width: 520px; height: 520px; left: -80px; top: -120px;
+      background: rgba(196, 132, 96, 0.38);
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+    .stage span:last-child {
+      width: 420px; height: 420px; right: -60px; bottom: -100px;
+      background: rgba(92, 36, 40, 0.55);
+      animation: drift 18s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes drift { to { transform: translate3d(24px, 18px, 0); } }
+    main { position: relative; width: min(440px, 100%); }
+    .card {
+      background: #f6f1ea;
+      border-radius: 28px;
+      padding: 28px 22px 14px;
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    h1 {
+      margin: 0 8px 18px;
+      font-family: "Iowan Old Style", Palatino, Georgia, serif;
+      font-size: 44px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    a.row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 -6px;
+      padding: 16px 12px;
+      border-top: 1px solid rgba(36, 28, 22, 0.08);
+      color: #241c16;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 600;
+      border-radius: 14px;
+      transition: background 0.2s ease;
+    }
+    a.row:hover { background: rgba(36, 28, 22, 0.05); }
+    a.row svg { flex: 0 0 auto; color: #8a7b70; }
+    @media (prefers-reduced-motion: reduce) {
+      .stage span { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-hidden="true"><span></span><span></span></div>
+  <main>
+    <article class="card">
+      <h1>Legal</h1>
+      <a class="row" href="./privacy-policy/">Privacy Policy
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="row" href="./terms-of-use/">Terms of Use
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="row" href="./support/">Support
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </article>
+  </main>
+</body>
+</html>

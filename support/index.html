@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Support</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+      color: #241c16;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #161210;
+    }
+    .stage {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .stage span {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+    }
+    .stage span:first-child {
+      width: 520px;
+      height: 520px;
+      left: -80px;
+      top: -120px;
+      background: rgba(196, 132, 96, 0.38);
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+    .stage span:last-child {
+      width: 420px;
+      height: 420px;
+      right: -60px;
+      bottom: -100px;
+      background: rgba(92, 36, 40, 0.55);
+      animation: drift 18s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes drift {
+      to { transform: translate3d(24px, 18px, 0); }
+    }
+    main {
+      position: relative;
+      width: min(440px, 100%);
+    }
+    .card {
+      background: #f6f1ea;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow:
+        0 40px 80px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    .hero {
+      position: relative;
+      height: 210px;
+      overflow: hidden;
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      display: block;
+      transform: scale(1.06);
+      animation: ken 22s ease-in-out infinite alternate;
+    }
+    @keyframes ken {
+      to { transform: scale(1.12) translate3d(0, -8px, 0); }
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 72px;
+      background: linear-gradient(to bottom, rgba(246, 241, 234, 0), #f6f1ea);
+    }
+    .body { padding: 8px 28px 28px; }
+    h1 {
+      margin: 0;
+      font-family: "Iowan Old Style", Palatino, Georgia, serif;
+      font-size: 44px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .lead {
+      margin: 10px 0 22px;
+      color: #6d6258;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+    .email {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: #241c16;
+      color: #f6f1ea;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(36, 28, 22, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .email:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 30px rgba(36, 28, 22, 0.28);
+    }
+    .rows {
+      margin: 22px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .rows li {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      padding: 12px 0;
+      border-top: 1px solid rgba(36, 28, 22, 0.08);
+      font-size: 16px;
+      line-height: 1.35;
+    }
+    .icon {
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(36, 28, 22, 0.06);
+      color: #241c16;
+    }
+    .note {
+      margin: 4px 0 0;
+      padding-top: 16px;
+      border-top: 1px solid rgba(36, 28, 22, 0.08);
+      color: #6d6258;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .links {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      margin: 18px 0 0;
+      font-size: 14px;
+    }
+    .links a {
+      color: rgba(246, 241, 234, 0.78);
+      text-decoration: none;
+    }
+    .links a:hover { color: #f6f1ea; }
+    @media (prefers-reduced-motion: reduce) {
+      .stage span, .hero img { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-hidden="true"><span></span><span></span></div>
+  <main>
+    <article class="card">
+      <div class="hero">
+        <img src="./hero.jpg" alt="" />
+      </div>
+      <div class="body">
+        <h1>Support</h1>
+        <p class="lead">Write about an app. A few details make the message easier to sort out.</p>
+        <a class="email" href="mailto:pelilka.apps@gmail.com">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          pelilka.apps@gmail.com
+        </a>
+        <ul class="rows">
+          <li>
+            <span class="icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <rect x="6" y="3" width="12" height="18" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M10 18h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </span>
+            The name of the app
+          </li>
+          <li>
+            <span class="icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </span>
+            Your device and iOS version
+          </li>
+          <li>
+            <span class="icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5V14a2.5 2.5 0 0 1-2.5 2.5H10l-4 3v-3.2A2.5 2.5 0 0 1 5 14V6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            What you were doing, and what happened
+          </li>
+        </ul>
+        <p class="note">Subscriptions, charges, and refunds are handled by Apple.</p>
+      </div>
+    </article>
+    <p class="links">
+      <a href="../privacy-policy/">Privacy Policy</a>
+      <a href="../terms-of-use/">Terms of Use</a>
+    </p>
+  </main>
+</body>
+</html>
